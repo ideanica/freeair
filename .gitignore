@@ -52,3 +52,6 @@ opencode.json
 
 # OpenCode local config and design refs
 .stitch/
+
+# Local build/shell logs
+error.txt
