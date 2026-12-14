@@ -27,7 +27,6 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   static const List<String> _kondisiOption = [
     'Bronkitis Kronis',
-    'Anxiety',
     'Alergi Dingin',
   ];
 
@@ -83,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         tersimpan ?? HealthProfile.fromConfig(_o.config.profilDefault);
     if (!mounted) return;
     setState(() {
-      _kondisi = List<String>.from(profil.kondisi);
+      _kondisi = profil.kondisi.where(_kondisiOption.contains).toList();
       _kodeWilayah = profil.bmkgKodeWilayah;
       _namaController.text = profil.nama;
       _wilayahController.text = profil.bmkgKodeWilayah;

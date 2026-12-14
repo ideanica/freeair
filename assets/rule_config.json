@@ -11,7 +11,7 @@
 
   "profil_default": {
     "nama": "User",
-    "kondisi": ["Bronkitis Kronis", "Anxiety", "Alergi Dingin"]
+    "kondisi": ["Bronkitis Kronis", "Alergi Dingin"]
   },
 
   "literatur": {
@@ -47,15 +47,15 @@
       "floor_ms": 20.0,
       "drop_pct_waspada": 10.0,
       "drop_pct_perhatian": 25.0,
-      "sumber": "Umetani 1998 J Am Coll Cardiol 31:59-65 (HRV 24 jam turun tercepat mulai dekade keenam; angka RMSSD per dekade tidak terbaca dari abstrak, jadi floor 20 ms dipakai sebagai pembulatan bawah); Shaffer & Ginsberg 2017 Front Public Health 5:230 (RMSSD 5 menit supine 42+/-15 ms); Tegegne 2019 Eur J Prev Cardiol (referensi RMSSD populasi); Chalmers 2014 Front Psychiatry 5:80 (HRV rendah pada gangguan kecemasan); Kim 2018 Psychiatry Investig (stres akut menurunkan HRV); pita Garmin HRV +/-10% dan -25% dari baseline pribadi",
-      "sumber_en": "Umetani 1998 J Am Coll Cardiol 31:59-65 (24-hour HRV falls fastest from the sixth decade; per-decade RMSSD values cannot be read off the abstract, so 20 ms is used as a lower floor); Shaffer & Ginsberg 2017 Front Public Health 5:230 (5-minute supine RMSSD 42+/-15 ms); Tegegne 2019 Eur J Prev Cardiol (population RMSSD reference); Chalmers 2014 Front Psychiatry 5:80 (low HRV in anxiety disorders); Kim 2018 Psychiatry Investig (acute stress lowers HRV); Garmin HRV band +/-10% and -25% from personal baseline"
+      "sumber": "Umetani 1998 J Am Coll Cardiol 31:59-65 (HRV 24 jam turun tercepat mulai dekade keenam; angka RMSSD per dekade tidak terbaca dari abstrak, jadi floor 20 ms dipakai sebagai pembulatan bawah); Shaffer & Ginsberg 2017 Front Public Health 5:230 (RMSSD 5 menit supine 42+/-15 ms); Tegegne 2019 Eur J Prev Cardiol (referensi RMSSD populasi); Kim 2018 Psychiatry Investig (stres akut menurunkan HRV); pita Garmin HRV +/-10% dan -25% dari baseline pribadi",
+      "sumber_en": "Umetani 1998 J Am Coll Cardiol 31:59-65 (24-hour HRV falls fastest from the sixth decade; per-decade RMSSD values cannot be read off the abstract, so 20 ms is used as a lower floor); Shaffer & Ginsberg 2017 Front Public Health 5:230 (5-minute supine RMSSD 42+/-15 ms); Tegegne 2019 Eur J Prev Cardiol (population RMSSD reference); Kim 2018 Psychiatry Investig (acute stress lowers HRV); Garmin HRV band +/-10% and -25% from personal baseline"
     },
     "tidur": {
       "durasi_jam_min": 7.0,
       "efisiensi_pct_min": 85.0,
       "waso_menit_min": 31.0,
-      "sumber": "AASM/SRS 2015, Sleep 38:843 (>=7 jam dewasa); ICSD-3 AASM 2014 + kriteria Perlis (efisiensi <85% terverifikasi di literatur insomnia, WASO >=31 mnt adalah konvensi klasifikasi); Ben Simon 2020 Nat Hum Behav 4:100 (tidur terfragmentasi -> kecemasan hari berikutnya)",
-      "sumber_en": "AASM/SRS 2015, Sleep 38:843 (>=7 hours for adults); ICSD-3 AASM 2014 + Perlis criteria (efficiency <85% verified in the insomnia literature; WASO >=31 min is a classification convention); Ben Simon 2020 Nat Hum Behav 4:100 (fragmented sleep -> next-day anxiety)"
+      "sumber": "AASM/SRS 2015, Sleep 38:843 (>=7 jam dewasa); ICSD-3 AASM 2014 + kriteria Perlis (efisiensi <85% terverifikasi di literatur insomnia, WASO >=31 mnt adalah konvensi klasifikasi)",
+      "sumber_en": "AASM/SRS 2015, Sleep 38:843 (>=7 hours for adults); ICSD-3 AASM 2014 + Perlis criteria (efficiency <85% verified in the insomnia literature; WASO >=31 min is a classification convention)"
     },
     "udara_dingin": {
       "suhu_waspada": 22.0,
@@ -153,18 +153,6 @@
       "pm25": {"bahaya": 25, "perhatian": 15, "waspada": 8},
       "luteal": {"syarat_skor": 20, "bobot": 5}
     },
-    "Anxiety": {
-      "hrv_deviasi_baseline": {"perhatian": 35, "waspada": 18},
-      "hrv_floor": {"floor": 20},
-      "hr_deviasi_baseline": {"bahaya": 25, "waspada": 12},
-      "hr_absolut": {"berat": 25, "takikardia": 15},
-      "tidur_durasi": {"min": 15},
-      "tidur_efisiensi": {"min": 12},
-      "tidur_waso": {"min": 8},
-      "olahraga": {"protektif": -10, "minim": 5},
-      "luteal": 10,
-      "menstruasi": 5
-    },
     "Alergi Dingin": {
       "suhu_terhadap_ambang_personal": {
         "sangat_dingin": 30,
@@ -187,12 +175,6 @@
       "PERHATIAN": "Duduk tegak, pursed-lip breathing. Cek inhaler/obat. Suhu {suhu}C dan PM2.5 {pm25} ug/m3 ikut dinilai.",
       "BAHAYA": "Istirahat total. Saturasi {spo2}% vs baseline {spo2_baseline}%. Hubungi dokter/IGD bila sesak memberat."
     },
-    "Anxiety": {
-      "AMAN": "",
-      "WASPADA": "Napas 4-7-8 selama 3 menit. HRV-mu turun ke {hrv} ms.",
-      "PERHATIAN": "Grounding 5-4-3-2-1. Jauhkan pemicu. Tidur {tidur_jam} jam dan HRV {hrv} ms ikut menekan.",
-      "BAHAYA": "Duduk, minum air hangat, napas dalam. HR {hr} bpm vs baseline {hr_baseline} bpm. Hubungi support bila tidak mereda."
-    },
     "Alergi Dingin": {
       "AMAN": "",
       "WASPADA": "Pakai jaket sebelum keluar. Suhu {suhu}C, angin {angin} m/s, RH {rh}%.",
@@ -206,12 +188,6 @@
       "WASPADA": "Keep an eye on your breathing. Delay heavy activity until breathing rate and saturation are back to your baseline.",
       "PERHATIAN": "Sit upright, pursed-lip breathing. Check your inhaler/medication. Temperature {suhu}C and PM2.5 {pm25} ug/m3 are part of this reading too.",
       "BAHAYA": "Complete rest. Saturation {spo2}% against a {spo2_baseline}% baseline. Call a doctor or the ER if breathlessness worsens."
-    },
-    "Anxiety": {
-      "AMAN": "",
-      "WASPADA": "4-7-8 breathing for 3 minutes. Your HRV has dropped to {hrv} ms.",
-      "PERHATIAN": "5-4-3-2-1 grounding. Move away from triggers. {tidur_jam} hours of sleep and {hrv} ms HRV are weighing on this too.",
-      "BAHAYA": "Sit down, drink warm water, breathe deeply. HR {hr} bpm against a {hr_baseline} bpm baseline. Reach out for support if it does not settle."
     },
     "Alergi Dingin": {
       "AMAN": "",
@@ -532,21 +508,6 @@
             ]
           },
           {
-            "judul": "Anxiety Disorders are Associated with Reduced Heart Rate Variability: A Meta-Analysis",
-            "penulis": "Chalmers JA, Quintana DS, Abbott M, Kemp AH",
-            "tahun": "2014",
-            "terbitan": "Front Psychiatry 5:80",
-            "tipe": "jurnal",
-            "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2014.00080/full",
-            "menetapkan": [
-              "HRV turun 10% = waspada, 25% = perhatian pada Anxiety"
-            ],
-            "status": "terverifikasi",
-            "menetapkan_en": [
-              "HRV down 10% = watch, 25% = attention for Anxiety"
-            ]
-          },
-          {
             "judul": "Stress and Heart Rate Variability: A Meta-Analysis and Systematic Review of Acute Stress Testing Studies",
             "penulis": "Kim HG, Cheon EJ, Bai DS, Lee YH, Koo BH",
             "tahun": "2018",
@@ -554,11 +515,11 @@
             "tipe": "jurnal",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5900369/",
             "menetapkan": [
-              "alasan kecemasan dibaca lewat HRV, bukan hanya lewat detak jantung"
+              "alasan HRV dibaca bersama detak jantung saat stres meningkat"
             ],
             "status": "terverifikasi",
             "menetapkan_en": [
-              "why anxiety is read through HRV, not only through heart rate"
+              "why HRV is read alongside heart rate when stress rises"
             ]
           }
         ]
@@ -602,23 +563,6 @@
               "WASO 31 minutes"
             ],
             "catatan_en": "Efficiency <85% is verified in the insomnia literature (PMC10281288); the WASO threshold comes from the ICSD-3 book and is not readable from a public page."
-          },
-          {
-            "judul": "Overanxious and Underslept: Reciprocal Relationship Between Objective Fragmented Sleep and Next-Day Anxiety",
-            "penulis": "Ben Simon E, Rossi A, Harvey AG, Walker MP",
-            "tahun": "2020",
-            "terbitan": "Nature Human Behaviour 4:100-110",
-            "tipe": "jurnal",
-            "url": "https://doi.org/10.1038/s41562-019-0754-8",
-            "menetapkan": [
-              "bobot sinyal tidur & WASO pada kondisi Anxiety"
-            ],
-            "status": "perlu_cek",
-            "catatan": "Halaman nature.com mengembalikan redirect berbayar; DOI tervalidasi lewat Europe PMC.",
-            "menetapkan_en": [
-              "weight of the sleep & WASO signals for Anxiety"
-            ],
-            "catatan_en": "nature.com returns a paid redirect; the DOI was validated through Europe PMC."
           }
         ]
       },

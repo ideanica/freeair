@@ -19,7 +19,7 @@ class AlertLevels {
       level == waspada || level == perhatian || level == bahaya;
 }
 
-/// Hasil evaluasi satu kondisi (Bronkitis / Anxiety / Alergi Dingin).
+/// Hasil evaluasi satu kondisi (Bronkitis / Alergi Dingin).
 class ConditionResult {
   ConditionResult({
     required this.kondisi,

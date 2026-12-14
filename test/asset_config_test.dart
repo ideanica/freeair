@@ -26,7 +26,7 @@ void main() {
     final profil = (await RuleConfig.load()).profilDefault;
 
     expect(profil['nama'], 'User');
-    expect(profil['kondisi'], ['Bronkitis Kronis', 'Anxiety', 'Alergi Dingin']);
+    expect(profil['kondisi'], ['Bronkitis Kronis', 'Alergi Dingin']);
     for (final kunciLama in [
       'ambang_suhu_alergi',
       'hr_warning',
@@ -134,16 +134,6 @@ void main() {
         'pm25': ['bahaya', 'perhatian', 'waspada'],
         'luteal': ['syarat_skor', 'bobot'],
       },
-      'Anxiety': {
-        'hrv_deviasi_baseline': ['perhatian', 'waspada'],
-        'hrv_floor': ['floor'],
-        'hr_deviasi_baseline': ['bahaya', 'waspada'],
-        'hr_absolut': ['berat', 'takikardia'],
-        'tidur_durasi': ['min'],
-        'tidur_efisiensi': ['min'],
-        'tidur_waso': ['min'],
-        'olahraga': ['protektif', 'minim'],
-      },
       'Alergi Dingin': {
         'suhu_terhadap_ambang_personal': [
           'sangat_dingin',
@@ -160,7 +150,6 @@ void main() {
 
     final tabel = {
       'Bronkitis': config.bronkitis,
-      'Anxiety': config.anxiety,
       'Alergi Dingin': config.alergiDingin,
     };
 
@@ -177,18 +166,14 @@ void main() {
     }
 
     // Bobot tunggal (nilai = angka langsung) dipakai untuk fase siklus.
-    expect(config.anxiety.single('luteal'), 10);
-    expect(config.anxiety.single('menstruasi'), 5);
     expect(config.alergiDingin.single('luteal'), 10);
     expect(config.bronkitis.single('spo2_desaturasi_personal'), 20);
-    // Olahraga boleh melindungi: bobotnya negatif.
-    expect(config.anxiety.weight('olahraga', 'protektif'), -10);
   });
 
   test('teks intervensi ada untuk tiap level yang membunyikan alert', () async {
     final config = await RuleConfig.load();
 
-    for (final kondisi in ['Bronkitis', 'Anxiety', 'Alergi Dingin']) {
+    for (final kondisi in ['Bronkitis', 'Alergi Dingin']) {
       expect(config.intervensi(kondisi, 'AMAN'), isEmpty);
       for (final level in ['WASPADA', 'PERHATIAN', 'BAHAYA']) {
         expect(
@@ -211,6 +196,5 @@ void main() {
       config.intervensi('Alergi Dingin', 'PERHATIAN'),
       contains('{ambang_dingin}'),
     );
-    expect(config.intervensi('Anxiety', 'WASPADA'), contains('{hrv}'));
   });
 }

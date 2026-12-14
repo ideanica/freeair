@@ -14,7 +14,7 @@ const Map<String, String> idHome = {
   'beranda.hasil_penilaian': 'Hasil penilaian',
   'beranda.kosong_judul': 'Menunggu data sensor pertama',
   'beranda.kosong_pesan':
-      'Hasil Bronkitis, Anxiety, dan Alergi Dingin muncul di '
+      'Hasil Bronkitis dan Alergi Dingin muncul di '
       'sini setelah siklus baca data selesai.',
   'beranda.gagal': 'Cek gagal: {error}',
   'beranda.observasi_judul': 'Mode Observasi Aktif',
@@ -78,7 +78,7 @@ const Map<String, String> idHome = {
 
   // ---- Dashboard yang dikelompokkan ---------------------------------------
   'beranda.seksi_kondisi': 'Ringkasan kondisi',
-  'beranda.seksi_kondisi_info': 'Tiga kondisi dipantau. Ketuk salah satu kartu untuk melihat sinyal apa saja yang diperiksa, ambangnya, dan mengapa skornya begitu.',
+  'beranda.seksi_kondisi_info': 'Dua kondisi dipantau. Ketuk salah satu kartu untuk melihat sinyal apa saja yang diperiksa, ambangnya, dan mengapa skornya begitu.',
   'beranda.seksi_sensor': 'Sensor tubuh',
   'beranda.seksi_sensor_info': 'Angka dari jam/HP dan BMKG. Ketuk satu metrik untuk membaca arti, rentang normal, dan dampaknya ke skor.',
   'beranda.grup_jantung': 'Jantung & napas',
@@ -134,13 +134,12 @@ const Map<String, String> idHome = {
 
   // Penjelasan singkat tiap kondisi di sheet detail.
   'kondisi.bronkitis.kenapa': 'Bronkitis dinilai dari oksigen (SpO2), laju napas, detak jantung, durasi/efisiensi tidur, dan PM2.5.',
-  'kondisi.anxiety.kenapa': 'Anxiety dinilai dari HRV, detak jantung, durasi/efisiensi tidur, aktivitas fisik, dan fase siklus.',
   'kondisi.dingin.kenapa': 'Alergi dingin dinilai dari suhu udara, kelembapan, angin, detak jantung, dan aktivitas fisik.',
 
   // Penjelasan metrik. Nama memakai sensor.grid.* yang sudah ada.
   'metrik.jantung.normal': '60–100 bpm saat istirahat',
   'metrik.jantung.penjelasan': 'Jumlah detak jantung per menit. Naik saat aktivitas, stres, demam, atau sesak.',
-  'metrik.jantung.dampak': 'Bronkitis dan Anxiety',
+  'metrik.jantung.dampak': 'Bronkitis',
   'metrik.oksigen.normal': '95–100%; di bawah 90% perlu bantuan medis',
   'metrik.oksigen.penjelasan': 'Saturasi oksigen dalam darah. Angka rendah berarti darah membawa lebih sedikit oksigen.',
   'metrik.oksigen.dampak': 'Bronkitis',
@@ -150,16 +149,16 @@ const Map<String, String> idHome = {
   'metrik.hrv.normal':
       'Relatif terhadap baseline pribadi; turun tajam perlu perhatian',
   'metrik.hrv.penjelasan': 'Variasi jarak antar detak jantung (RMSSD). Semakin tinggi umumnya semakin baik pemulihan; turun tajam bisa menandakan stres atau kelelahan.',
-  'metrik.hrv.dampak': 'Anxiety',
+  'metrik.hrv.dampak': 'Konteks pemulihan',
   'metrik.tidur.normal': '7–9 jam untuk dewasa',
-  'metrik.tidur.penjelasan': 'Durasi tidur sesi terakhir. Kurang tidur memperberat sesak dan kecemasan.',
-  'metrik.tidur.dampak': 'Bronkitis dan Anxiety',
+  'metrik.tidur.penjelasan': 'Durasi tidur sesi terakhir. Kurang tidur memperberat sesak.',
+  'metrik.tidur.dampak': 'Bronkitis',
   'metrik.efisiensi_tidur.normal': '85% atau lebih',
   'metrik.efisiensi_tidur.penjelasan': 'Persentase waktu tidur dibanding waktu di kasur. Rendah berarti banyak terbangun.',
-  'metrik.efisiensi_tidur.dampak': 'Bronkitis dan Anxiety',
+  'metrik.efisiensi_tidur.dampak': 'Bronkitis',
   'metrik.olahraga.normal': '30 menit atau lebih per hari',
-  'metrik.olahraga.penjelasan': 'Total menit olahraga hari ini. Aktivitas cukup bersifat protektif untuk kecemasan, tetapi olahraga berat di udara dingin bisa memicu bronkokonstriksi.',
-  'metrik.olahraga.dampak': 'Anxiety dan Alergi Dingin',
+  'metrik.olahraga.penjelasan': 'Total menit olahraga hari ini. Olahraga berat di udara dingin bisa memicu bronkokonstriksi.',
+  'metrik.olahraga.dampak': 'Alergi Dingin',
   'metrik.langkah.normal': 'Tergantung tujuan harianmu',
   'metrik.langkah.penjelasan': 'Jumlah langkah hari ini dari HP/jam. Dipakai sebagai gambaran aktivitas, bukan ambang klinis.',
   'metrik.langkah.dampak': 'Konteks aktivitas',
@@ -289,7 +288,7 @@ const Map<String, String> enHome = {
   'beranda.hasil_penilaian': 'Assessment results',
   'beranda.kosong_judul': 'Waiting for the first sensor data',
   'beranda.kosong_pesan':
-      'Bronkitis, Anxiety and Alergi Dingin results appear here once '
+      'Bronkitis and Alergi Dingin results appear here once '
       'a cycle has finished reading the data.',
   'beranda.gagal': 'Check failed: {error}',
   'beranda.observasi_judul': 'Observation Mode Active',
@@ -350,7 +349,7 @@ const Map<String, String> enHome = {
   'sensor.menit_singkat': 'min',
 
   'beranda.seksi_kondisi': 'Condition summary',
-  'beranda.seksi_kondisi_info': 'Three conditions are monitored. Tap a card to see which signals were checked, their thresholds, and why the score is what it is.',
+  'beranda.seksi_kondisi_info': 'Two conditions are monitored. Tap a card to see which signals were checked, their thresholds, and why the score is what it is.',
   'beranda.seksi_sensor': 'Body sensors',
   'beranda.seksi_sensor_info': 'Numbers from your watch/phone and BMKG. Tap a metric to read what it means, its normal range, and how it affects the score.',
   'beranda.grup_jantung': 'Heart & breathing',
@@ -405,12 +404,11 @@ const Map<String, String> enHome = {
   'beranda.ambang_info': 'These thresholds are computed from sensor history and literature. You never type a clinical number.',
 
   'kondisi.bronkitis.kenapa': 'Bronchitis is scored from oxygen (SpO2), breathing rate, heart rate, sleep duration/efficiency, and PM2.5.',
-  'kondisi.anxiety.kenapa': 'Anxiety is scored from HRV, heart rate, sleep duration/efficiency, physical activity, and cycle phase.',
   'kondisi.dingin.kenapa': 'Cold allergy is scored from air temperature, humidity, wind, heart rate, and physical activity.',
 
   'metrik.jantung.normal': '60–100 bpm at rest',
   'metrik.jantung.penjelasan': 'Heartbeats per minute. It rises with activity, stress, fever, or breathlessness.',
-  'metrik.jantung.dampak': 'Bronchitis and Anxiety',
+  'metrik.jantung.dampak': 'Bronchitis',
   'metrik.oksigen.normal': '95–100%; below 90% needs medical help',
   'metrik.oksigen.penjelasan': 'Blood oxygen saturation. A low number means your blood carries less oxygen.',
   'metrik.oksigen.dampak': 'Bronchitis',
@@ -420,17 +418,17 @@ const Map<String, String> enHome = {
   'metrik.hrv.normal':
       'Relative to your baseline; a sharp drop needs attention',
   'metrik.hrv.penjelasan': 'Variation between heartbeats (RMSSD). Higher is generally better recovery; a sharp drop can signal stress or fatigue.',
-  'metrik.hrv.dampak': 'Anxiety',
+  'metrik.hrv.dampak': 'Recovery context',
   'metrik.tidur.normal': '7–9 hours for adults',
-  'metrik.tidur.penjelasan': 'Duration of the latest sleep session. Short sleep worsens breathlessness and anxiety.',
-  'metrik.tidur.dampak': 'Bronchitis and Anxiety',
+  'metrik.tidur.penjelasan': 'Duration of the latest sleep session. Short sleep worsens breathlessness.',
+  'metrik.tidur.dampak': 'Bronchitis',
   'metrik.efisiensi_tidur.normal': '85% or more',
   'metrik.efisiensi_tidur.penjelasan':
       'Sleep time divided by time in bed. Low means you woke up a lot.',
-  'metrik.efisiensi_tidur.dampak': 'Bronchitis and Anxiety',
+  'metrik.efisiensi_tidur.dampak': 'Bronchitis',
   'metrik.olahraga.normal': '30 minutes or more per day',
-  'metrik.olahraga.penjelasan': 'Total exercise minutes today. Enough activity is protective for anxiety, but heavy exercise in cold air can trigger bronchoconstriction.',
-  'metrik.olahraga.dampak': 'Anxiety and Cold allergy',
+  'metrik.olahraga.penjelasan': 'Total exercise minutes today. Heavy exercise in cold air can trigger bronchoconstriction.',
+  'metrik.olahraga.dampak': 'Cold allergy',
   'metrik.langkah.normal': 'Depends on your daily goal',
   'metrik.langkah.penjelasan': 'Steps today from your phone/watch. It describes activity, not a clinical threshold.',
   'metrik.langkah.dampak': 'Activity context',

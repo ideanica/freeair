@@ -468,7 +468,6 @@ class KondisiStyle {
 
   static IconData iconOf(String kondisi) => switch (kondisi) {
     'Bronkitis' => Icons.air_rounded,
-    'Anxiety' => Icons.psychology_outlined,
     'Alergi Dingin' => Icons.ac_unit_rounded,
     _ => Icons.monitor_heart_outlined,
   };
@@ -483,7 +482,6 @@ class KondisiStyle {
 
   static String kunci(String kondisi) => switch (kondisi) {
     'Bronkitis' => 'bronkitis',
-    'Anxiety' => 'anxiety',
     _ => 'dingin',
   };
 }

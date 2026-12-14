@@ -1,7 +1,7 @@
 /// Teks yang dipakai bersama di lebih dari satu layar: navigasi, level,
 /// nama kondisi, kalibrasi, notifikasi, dan label sensor.
 ///
-/// Nilai kunci data (AMAN/WASPADA/..., Bronkitis/Anxiety/Alergi Dingin,
+/// Nilai kunci data (AMAN/WASPADA/..., Bronkitis/Alergi Dingin,
 /// personal/sebagian/literatur) sengaja tidak diterjemahkan — yang di bawah
 /// ini hanya label yang dilihat pengguna.
 const Map<String, String> idCore = {
@@ -18,10 +18,8 @@ const Map<String, String> idCore = {
   'level.tidak_dievaluasi': 'Data belum cukup, kondisi ini belum dinilai',
 
   'kondisi.bronkitis.subtitle': 'Napas & oksigen',
-  'kondisi.anxiety.subtitle': 'Kecemasan & saraf',
   'kondisi.dingin.subtitle': 'Suhu lingkungan',
   'kondisi.bronkitis.pendek': 'Napas',
-  'kondisi.anxiety.pendek': 'Cemas',
   'kondisi.dingin.pendek': 'Dingin',
 
   'umum.skor_dari': 'Skor {skor} dari 100',
@@ -144,10 +142,8 @@ const Map<String, String> enCore = {
   'level.tidak_dievaluasi': 'Not enough data, this condition was not scored',
 
   'kondisi.bronkitis.subtitle': 'Breathing & oxygen',
-  'kondisi.anxiety.subtitle': 'Anxiety & nervous system',
   'kondisi.dingin.subtitle': 'Outdoor temperature',
   'kondisi.bronkitis.pendek': 'Breath',
-  'kondisi.anxiety.pendek': 'Anxiety',
   'kondisi.dingin.pendek': 'Cold',
 
   'umum.skor_dari': 'Score {skor} out of 100',

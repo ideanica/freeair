@@ -83,7 +83,6 @@ class RuleConfig {
   // -------------------------------------------------------- bobot per sinyal
 
   WeightTable get bronkitis => WeightTable(_bobot('Bronkitis'));
-  WeightTable get anxiety => WeightTable(_bobot('Anxiety'));
   WeightTable get alergiDingin => WeightTable(_bobot('Alergi Dingin'));
 
   Map<String, dynamic> _bobot(String kondisi) =>

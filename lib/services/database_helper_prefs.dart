@@ -19,7 +19,7 @@ export 'database_helper.dart';
 class PrefsAlertStore implements DatabaseHelper {
   static const String _key = 'alert_history_v1';
   static const String _sampleKey = 'cycle_samples_v1';
-  /// Mencakup lebih dari 7 hari pada interval 15 menit dan 3 kondisi.
+  /// Mencakup lebih dari 7 hari pada interval 15 menit dan 2 kondisi.
   /// 7 x 96 x 3 = 2.016 baris; sisakan ruang untuk variasi.
   static const int _maxRows = 3000;
 

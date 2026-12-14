@@ -24,8 +24,6 @@ const Map<String, String> idEngine = {
   // Tidur.
   'pemicu.tidur.durasi': 'Tidur {jam} jam (< {ambang} jam)',
   'pemicu.tidur.efisiensi': 'Efisiensi tidur {eff}% (< {ambang}%)',
-  'pemicu.tidur.waso':
-      'Terbangun {waso} menit setelah tidur mulai (>= {ambang})',
 
   // Udara.
   'pemicu.pm25.bahaya': 'PM2.5 {pm} µg/m³ — berbahaya',
@@ -33,11 +31,7 @@ const Map<String, String> idEngine = {
       'PM2.5 {pm} µg/m³ — tidak sehat untuk kelompok sensitif',
   'pemicu.pm25.who': 'PM2.5 {pm} µg/m³ — di atas panduan WHO 2021',
 
-  // HRV dan detak jantung.
-  'pemicu.hrv.deviasi_perhatian':
-      'HRV {hrv} ms — turun {pct}% dari baseline {baseline} ms',
-  'pemicu.hrv.deviasi_waspada': 'HRV {hrv} ms — turun {pct}% dari baseline',
-  'pemicu.hrv.floor': 'HRV {hrv} ms — di bawah batas {ambang} ms literatur',
+  // Detak jantung.
   'pemicu.hr.berat': 'HR {hr} bpm — takikardia berat',
   'pemicu.hr.takikardia': 'HR {hr} bpm — takikardia',
   'pemicu.hr.deviasi_bahaya':
@@ -45,16 +39,11 @@ const Map<String, String> idEngine = {
   'pemicu.hr.deviasi_waspada': 'HR {hr} bpm — {delta} bpm di atas baseline',
 
   // Aktivitas dan fase siklus.
-  'pemicu.olahraga.protektif':
-      'Olahraga {menit} mnt — protektif untuk kecemasan',
-  'pemicu.olahraga.minim': 'Aktivitas fisik minim',
   'pemicu.olahraga.bronkokonstriksi':
       'Olahraga {menit} mnt — risiko bronkokonstriksi akibat olahraga',
   'pemicu.fase.luteal_bronk': 'Fase luteal — sesak bisa memberat',
-  'pemicu.fase.luteal_anxiety': 'Fase luteal — progesteron pro-kecemasan',
   'pemicu.fase.luteal_dingin':
       'Fase luteal — sensitivitas dingin bisa meningkat',
-  'pemicu.fase.menstruasi': 'Fase menstruasi',
 
   // Suhu lingkungan, termasuk asal ambang yang disisipkan bersarang.
   'pemicu.dingin.tidak_ada_suhu': 'Data suhu lingkungan tidak tersedia',
@@ -92,30 +81,21 @@ const Map<String, String> enEngine = {
 
   'pemicu.tidur.durasi': 'Sleep {jam} h (< {ambang} h)',
   'pemicu.tidur.efisiensi': 'Sleep efficiency {eff}% (< {ambang}%)',
-  'pemicu.tidur.waso': 'Awake {waso} min after sleep onset (>= {ambang})',
 
   'pemicu.pm25.bahaya': 'PM2.5 {pm} µg/m³ — hazardous',
   'pemicu.pm25.sensitif': 'PM2.5 {pm} µg/m³ — unhealthy for sensitive groups',
   'pemicu.pm25.who': 'PM2.5 {pm} µg/m³ — above the 2021 WHO guideline',
 
-  'pemicu.hrv.deviasi_perhatian':
-      'HRV {hrv} ms — down {pct}% from baseline {baseline} ms',
-  'pemicu.hrv.deviasi_waspada': 'HRV {hrv} ms — down {pct}% from baseline',
-  'pemicu.hrv.floor': 'HRV {hrv} ms — below the {ambang} ms literature floor',
   'pemicu.hr.berat': 'HR {hr} bpm — severe tachycardia',
   'pemicu.hr.takikardia': 'HR {hr} bpm — tachycardia',
   'pemicu.hr.deviasi_bahaya':
       'HR {hr} bpm — {delta} bpm above baseline {baseline} bpm',
   'pemicu.hr.deviasi_waspada': 'HR {hr} bpm — {delta} bpm above baseline',
 
-  'pemicu.olahraga.protektif': 'Exercise {menit} min — protective for anxiety',
-  'pemicu.olahraga.minim': 'Minimal physical activity',
   'pemicu.olahraga.bronkokonstriksi':
       'Exercise {menit} min — risk of exercise-induced bronchoconstriction',
   'pemicu.fase.luteal_bronk': 'Luteal phase — breathlessness can worsen',
-  'pemicu.fase.luteal_anxiety': 'Luteal phase — progesterone is pro-anxiety',
   'pemicu.fase.luteal_dingin': 'Luteal phase — cold sensitivity can increase',
-  'pemicu.fase.menstruasi': 'Menstrual phase',
 
   'pemicu.dingin.tidak_ada_suhu': 'No ambient temperature data',
   'pemicu.ambang.personal': 'personal threshold {v}°C ({n} recorded reactions)',

@@ -22,9 +22,9 @@ import 'package:health_alert/services/threshold_resolver.dart';
 /// centang "sudah dikonfirmasi": konfirmasi dihitung dari runtutan pembacaan
 /// SpO2 dan ambang deviasi dihitung dari riwayat pemilik data.
 ///
-/// Skenario 1-4 sengaja tanpa riwayat supaya skornya bisa dicocokkan persis
+/// Skenario 1-3 sengaja tanpa riwayat supaya skornya bisa dicocokkan persis
 /// dengan angka di `assets/rule_config.json`; sisi dinamisnya diuji di
-/// skenario 5 dan di `baseline_engine_test.dart`.
+/// skenario 4 dan di `baseline_engine_test.dart`.
 void main() {
   final config = RuleConfig.parse(
     File('assets/rule_config.json').readAsStringSync(),
@@ -156,7 +156,7 @@ void main() {
   ConditionResult ambil(List<ConditionResult> hasil, String kondisi) =>
       hasil.firstWhere((x) => x.kondisi == kondisi);
 
-  group('lima skenario penerimaan', () {
+  group('empat skenario penerimaan', () {
     test('1. Semua sensor normal — AMAN, alergi dingin tidak dinilai', () {
       final hasil = cek(
         data(
@@ -174,8 +174,6 @@ void main() {
       expect(ambil(hasil, 'Bronkitis').skor, 0);
       expect(ambil(hasil, 'Bronkitis').level, AlertLevels.aman);
       expect(ambil(hasil, 'Bronkitis').intervensi, '');
-      expect(ambil(hasil, 'Anxiety').skor, 0);
-      expect(ambil(hasil, 'Anxiety').level, AlertLevels.aman);
 
       final alergi = ambil(hasil, 'Alergi Dingin');
       expect(alergi.level, AlertLevels.tidakDievaluasi);
@@ -211,50 +209,10 @@ void main() {
         contains('SpO2 89% — hipoksemia (belum terkonfirmasi)'),
       );
 
-      // 15 hr absolut + 15 durasi + 12 efisiensi + 8 waso + 5 minim + 10 luteal
-      expect(ambil(hasil, 'Anxiety').skor, 65);
-      expect(ambil(hasil, 'Anxiety').level, AlertLevels.perhatian);
       expect(ambil(hasil, 'Alergi Dingin').level, AlertLevels.tidakDievaluasi);
     });
 
-    test(
-      '3. Episode anxiety — HRV di bawah floor dan tidur terfragmentasi',
-      () {
-        final hasil = cek(
-          data(
-            spo2: const [97, 96, 97],
-            hrLatest: 105,
-            hrAvg: 90,
-            hrvAvg: 15,
-            tidurMenit: 168,
-            inBedMenit: 200,
-            wasoMenit: 40,
-            olahragaMenit: 10,
-            cycleDay: 26,
-          ),
-        );
-
-        // 20 hrv floor + 15 hr absolut + 15 durasi + 12 efisiensi + 8 waso
-        // + 5 olahraga minim + 10 luteal
-        expect(ambil(hasil, 'Anxiety').skor, 85);
-        expect(ambil(hasil, 'Anxiety').level, AlertLevels.bahaya);
-        expect(ambil(hasil, 'Anxiety').butuhAlert, isTrue);
-        expect(
-          ambil(hasil, 'Anxiety').alasanTeks(L10n.id),
-          contains('HRV 15 ms — di bawah batas 20 ms literatur'),
-        );
-
-        // 10 durasi + 8 efisiensi; gerbang luteal minta skor >= 20, tertutup
-        expect(ambil(hasil, 'Bronkitis').skor, 18);
-        expect(ambil(hasil, 'Bronkitis').level, AlertLevels.aman);
-        expect(
-          ambil(hasil, 'Alergi Dingin').level,
-          AlertLevels.tidakDievaluasi,
-        );
-      },
-    );
-
-    test('4. Alergi dingin — suhu 5°C vs band literatur 18°C', () {
+    test('3. Alergi dingin — suhu 5°C vs band literatur 18°C', () {
       final hasil = cek(
         data(
           spo2: const [96],
@@ -290,12 +248,9 @@ void main() {
       expect(ambil(hasil, 'Bronkitis').skor, 18);
       expect(ambil(hasil, 'Bronkitis').level, AlertLevels.aman);
 
-      // 15 durasi tidur + 10 luteal
-      expect(ambil(hasil, 'Anxiety').skor, 25);
-      expect(ambil(hasil, 'Anxiety').level, AlertLevels.waspada);
     });
 
-    test('5. Riwayat personal ikut menilai — desaturasi relatif aktif', () {
+    test('4. Riwayat personal ikut menilai — desaturasi relatif aktif', () {
       final hasil = cek(
         data(
           spo2: const [95, 91],
@@ -323,17 +278,6 @@ void main() {
         contains('SpO2 turun 5.0 poin dari baseline 96.0% (ambang 4.0)'),
       );
 
-      final anxiety = ambil(hasil, 'Anxiety');
-      // 35 HRV turun 33% dari baseline + 25 HR di atas baseline + 15 durasi
-      // + 12 efisiensi + 10 luteal
-      expect(anxiety.skor, 97);
-      expect(anxiety.level, AlertLevels.bahaya);
-      expect(anxiety.kalibrasi, 'personal');
-      expect(
-        anxiety.alasanTeks(L10n.id).first,
-        startsWith('HRV 30 ms — turun 33%'),
-      );
-
       expect(ambil(hasil, 'Alergi Dingin').level, AlertLevels.tidakDievaluasi);
 
       // Skenario yang sama tanpa riwayat: kedua aturan berbasis baseline mati.
@@ -353,8 +297,6 @@ void main() {
       );
       // Tinggal 18 hipoksemia ringan + 10 durasi + 8 efisiensi + 5 luteal
       expect(ambil(tanpaRiwayat, 'Bronkitis').skor, 41);
-      // Tinggal 15 durasi + 12 efisiensi + 10 luteal = 37
-      expect(ambil(tanpaRiwayat, 'Anxiety').skor, 37);
       expect(ambil(tanpaRiwayat, 'Bronkitis').kalibrasi, 'literatur');
     });
   });
@@ -364,7 +306,6 @@ void main() {
       final hasil = cek(SensorSnapshot(at: sekarang));
 
       expect(hasil.map((r) => r.level), [
-        AlertLevels.aman,
         AlertLevels.aman,
         AlertLevels.tidakDievaluasi,
       ]);
@@ -424,8 +365,6 @@ void main() {
         ambang: personal,
       );
 
-      expect(ambil(hasil, 'Anxiety').skor, 100);
-      expect(ambil(hasil, 'Anxiety').level, AlertLevels.bahaya);
       expect(ambil(hasil, 'Bronkitis').skor, 100);
       expect(
         hasil.every((r) => r.skor >= 0 && r.skor <= 100),
@@ -437,13 +376,12 @@ void main() {
     test('hanya kondisi pada profil personal yang dinilai', () {
       final hasil = cek(
         data(suhu: 4, cycleDay: 20, hrvAvg: 10),
-        kondisi: const ['Anxiety', 'Alergi Dingin'],
+        kondisi: const ['Alergi Dingin'],
       );
 
-      expect(hasil.map((r) => r.kondisi), ['Anxiety', 'Alergi Dingin']);
+      expect(hasil.map((r) => r.kondisi), ['Alergi Dingin']);
       expect(config.profilDefault['kondisi'], [
         'Bronkitis Kronis',
-        'Anxiety',
         'Alergi Dingin',
       ]);
     });

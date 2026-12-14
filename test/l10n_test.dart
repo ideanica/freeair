@@ -210,7 +210,7 @@ void main() {
     });
 
     test('saran tindakan en memakai placeholder yang sama', () {
-      for (final kondisi in ['Bronkitis', 'Anxiety', 'Alergi Dingin']) {
+      for (final kondisi in ['Bronkitis', 'Alergi Dingin']) {
         for (final level in AlertLevels.urutan) {
           final id = config.intervensi(kondisi, level);
           final en = config.intervensi(kondisi, level, locale: 'en');

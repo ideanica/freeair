@@ -55,15 +55,12 @@ class RuleEngine {
     String? locale,
   }) {
     final aktif =
-        kondisiAktif ?? const ['Bronkitis Kronis', 'Anxiety', 'Alergi Dingin'];
+        kondisiAktif ?? const ['Bronkitis Kronis', 'Alergi Dingin'];
     final hasil = <ConditionResult>[];
     final bahasa = locale ?? AppSettings.locale;
 
     if (aktif.contains('Bronkitis Kronis') || aktif.contains('Bronkitis')) {
       hasil.add(_bronkitis(data, ambang));
-    }
-    if (aktif.contains('Anxiety')) {
-      hasil.add(_anxiety(data, ambang));
     }
     if (aktif.contains('Alergi Dingin')) {
       hasil.add(_alergiDingin(data, ambang));
@@ -206,119 +203,6 @@ class RuleEngine {
       data: data,
       ambang: ambang,
       metrikKalibrasi: const ['spo2', 'resting_hr', 'resp_rate'],
-    );
-  }
-
-  // ================================================================ anxiety
-
-  ConditionResult _anxiety(SensorSnapshot data, ThresholdSet ambang) {
-    final w = config.anxiety;
-    final p = _Penilaian();
-    final hrv = data.hrv;
-    final tidur = data.sleep;
-
-    if (hrv != null) {
-      final baseline = ambang.baselineHrv;
-      if (baseline != null && baseline > 0) {
-        final dropPct = (baseline - hrv.avgMs) / baseline * 100;
-        if (dropPct >= ambang.hrvDropPerhatianPct) {
-          p.tambah(
-            w.weight('hrv_deviasi_baseline', 'perhatian'),
-            'pemicu.hrv.deviasi_perhatian',
-            {
-              'hrv': hrv.avgMs.toStringAsFixed(0),
-              'pct': dropPct.toStringAsFixed(0),
-              'baseline': baseline.toStringAsFixed(0),
-            },
-          );
-        } else if (dropPct >= ambang.hrvDropWaspadaPct) {
-          p.tambah(
-            w.weight('hrv_deviasi_baseline', 'waspada'),
-            'pemicu.hrv.deviasi_waspada',
-            {
-              'hrv': hrv.avgMs.toStringAsFixed(0),
-              'pct': dropPct.toStringAsFixed(0),
-            },
-          );
-        }
-      }
-      if (hrv.avgMs < ambang.hrvFloor) {
-        p.tambah(w.weight('hrv_floor', 'floor'), 'pemicu.hrv.floor', {
-          'hrv': hrv.avgMs.toStringAsFixed(0),
-          'ambang': _bersih(ambang.hrvFloor),
-        });
-      }
-    }
-
-    _hrDeviasi(p, w, data, ambang);
-
-    final hr = data.heartRate;
-    if (hr != null) {
-      if (hr.latestBpm > ambang.hrAbsBerat) {
-        p.tambah(w.weight('hr_absolut', 'berat'), 'pemicu.hr.berat', {
-          'hr': '${hr.latestBpm}',
-        });
-      } else if (hr.latestBpm > ambang.hrAbsTakikardia) {
-        p.tambah(w.weight('hr_absolut', 'takikardia'), 'pemicu.hr.takikardia', {
-          'hr': '${hr.latestBpm}',
-        });
-      }
-    }
-
-    if (tidur != null) {
-      final jam = tidur.durationMinutes / 60.0;
-      if (jam < ambang.tidurDurasiJam) {
-        p.tambah(w.weight('tidur_durasi', 'min'), 'pemicu.tidur.durasi', {
-          'jam': jam.toStringAsFixed(1),
-          'ambang': _bersih(ambang.tidurDurasiJam),
-        });
-      }
-      final eff = tidur.efficiencyPct;
-      if (eff != null && eff < ambang.tidurEfisiensiMin) {
-        p.tambah(w.weight('tidur_efisiensi', 'min'), 'pemicu.tidur.efisiensi', {
-          'eff': eff.toStringAsFixed(0),
-          'ambang': _bersih(ambang.tidurEfisiensiMin),
-        });
-      }
-      final waso = tidur.wasoMinutes;
-      if (waso != null && waso >= ambang.tidurWasoMin) {
-        p.tambah(w.weight('tidur_waso', 'min'), 'pemicu.tidur.waso', {
-          'waso': '$waso',
-          'ambang': _bersih(ambang.tidurWasoMin),
-        });
-      }
-    }
-
-    final olahraga = data.activity;
-    if (olahraga != null) {
-      final menit = olahraga.exerciseMinutes;
-      if (menit >= config.lit('aktivitas', 'olahraga_protektif_menit') &&
-          p.skor > 0) {
-        p.tambah(
-          w.weight('olahraga', 'protektif'),
-          'pemicu.olahraga.protektif',
-          {'menit': menit.toStringAsFixed(0)},
-        );
-      } else if (menit < config.lit('aktivitas', 'olahraga_minim_menit')) {
-        p.tambah(w.weight('olahraga', 'minim'), 'pemicu.olahraga.minim');
-      }
-    }
-
-    final fase = _fase(data);
-    if (fase == 'luteal') {
-      p.tambah(w.single('luteal'), 'pemicu.fase.luteal_anxiety');
-    } else if (fase == 'menstruasi') {
-      p.tambah(w.single('menstruasi'), 'pemicu.fase.menstruasi');
-    }
-
-    _periksaAnxiety(p, data, ambang);
-
-    return p.hasil(
-      kondisi: 'Anxiety',
-      engine: this,
-      data: data,
-      ambang: ambang,
-      metrikKalibrasi: const ['hrv_rmssd', 'resting_hr', 'tidur_menit'],
     );
   }
 
@@ -548,96 +432,6 @@ class RuleEngine {
         ambang: ambang.pm25Waspada,
         arah: 'atas',
         terpicu: p.sudahMemicu('pemicu.pm25'),
-      ),
-    );
-    _periksaFase(p, data);
-  }
-
-  /// Sinyal yang dilihat Anxiety.
-  void _periksaAnxiety(_Penilaian p, SensorSnapshot data, ThresholdSet ambang) {
-    final hrv = data.hrv;
-    final tidur = data.sleep;
-    final hr = data.restingHeartRate?.bpm ?? data.heartRate?.avgBpm.toDouble();
-    final baselineHr = ambang.baselineRestingHr;
-    final baselineHrv = ambang.baselineHrv;
-    final hrvAmbang = baselineHrv == null
-        ? ambang.hrvFloor
-        : baselineHrv * (1 - ambang.hrvDropWaspadaPct / 100);
-    final hrAmbang = baselineHr == null
-        ? null
-        : baselineHr + ambang.hrDeltaWaspada;
-    final olahraga = data.activity;
-
-    p.periksa(
-      Pemeriksaan(
-        labelKey: 'periksa.hrv',
-        nilai: hrv?.avgMs,
-        satuan: 'ms',
-        ambang: hrvAmbang,
-        arah: 'bawah',
-        terpicu: p.sudahMemicu('pemicu.hrv'),
-      ),
-    );
-    p.periksa(
-      Pemeriksaan(
-        labelKey: 'periksa.hr',
-        nilai: hr,
-        satuan: 'bpm',
-        ambang: hrAmbang,
-        arah: 'atas',
-        terpicu: p.sudahMemicu('pemicu.hr'),
-      ),
-    );
-    p.periksa(
-      Pemeriksaan(
-        labelKey: 'periksa.hr_absolut',
-        nilai: data.heartRate?.latestBpm.toDouble(),
-        satuan: 'bpm',
-        ambang: ambang.hrAbsTakikardia,
-        arah: 'atas',
-        terpicu:
-            p.sudahMemicu('pemicu.hr.takikardia') ||
-            p.sudahMemicu('pemicu.hr.berat'),
-      ),
-    );
-    p.periksa(
-      Pemeriksaan(
-        labelKey: 'periksa.tidur_durasi',
-        nilai: tidur == null ? null : tidur.durationMinutes / 60,
-        satuan: 'jam',
-        ambang: ambang.tidurDurasiJam,
-        arah: 'bawah',
-        terpicu: p.sudahMemicu('pemicu.tidur.durasi'),
-      ),
-    );
-    p.periksa(
-      Pemeriksaan(
-        labelKey: 'periksa.tidur_efisiensi',
-        nilai: tidur?.efficiencyPct,
-        satuan: '%',
-        ambang: ambang.tidurEfisiensiMin,
-        arah: 'bawah',
-        terpicu: p.sudahMemicu('pemicu.tidur.efisiensi'),
-      ),
-    );
-    p.periksa(
-      Pemeriksaan(
-        labelKey: 'periksa.tidur_waso',
-        nilai: tidur?.wasoMinutes?.toDouble(),
-        satuan: 'mnt',
-        ambang: ambang.tidurWasoMin,
-        arah: 'atas',
-        terpicu: p.sudahMemicu('pemicu.tidur.waso'),
-      ),
-    );
-    p.periksa(
-      Pemeriksaan(
-        labelKey: 'periksa.olahraga',
-        nilai: olahraga?.exerciseMinutes,
-        satuan: 'mnt',
-        ambang: config.lit('aktivitas', 'olahraga_protektif_menit'),
-        arah: 'atas',
-        terpicu: p.sudahMemicu('pemicu.olahraga.minim'),
       ),
     );
     _periksaFase(p, data);

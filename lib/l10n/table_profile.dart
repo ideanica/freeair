@@ -24,7 +24,7 @@ const Map<String, String> idProfile = {
 
   'profil.kondisi_judul': 'Kondisi yang dipantau',
   'profil.kondisi_deskripsi':
-      'Hanya tiga kondisi yang dimodelkan khusus untukmu. Sisanya '
+      'Hanya dua kondisi yang dimodelkan khusus untukmu. Sisanya '
       'tidak dinilai supaya tidak ada angka karangan.',
   'profil.nama': 'Nama',
   'profil.pilih_kondisi': 'Pilih kondisi',
@@ -105,7 +105,7 @@ const Map<String, String> enProfile = {
 
   'profil.kondisi_judul': 'Conditions monitored',
   'profil.kondisi_deskripsi':
-      'Only three conditions are modelled specifically for you. '
+      'Only two conditions are modelled specifically for you. '
       'Anything else is left unmeasured so no number is invented.',
   'profil.nama': 'Name',
   'profil.pilih_kondisi': 'Choose conditions',

@@ -206,11 +206,10 @@ void main() {
     await jalanCek(tester);
 
     expect(find.text('Bronkitis'), findsOneWidget);
-    expect(find.text('Anxiety'), findsOneWidget);
     expect(find.text('Alergi Dingin'), findsOneWidget);
     // Skor tampil sebagai gauge cincin di kartu hasil, plus ringkasan singkat
     // di kartu paling atas.
-    expect(find.byType(ScoreGauge), findsNWidgets(3));
+    expect(find.byType(ScoreGauge), findsNWidgets(2));
     expect(find.text('dari 100'), findsNothing);
     // Sumber dan sensor kini ada di lembar "Pemantauan", bukan di Beranda.
     await tester.tap(find.text('Pemantauan'));
@@ -468,7 +467,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Anxiety'));
+    await tester.tap(find.text('Alergi Dingin'));
     // Tombol simpan di kepala halaman selalu terlihat; tombol besar di ujung
     // daftar baru ter-render setelah daftar kutipan jurnalnya terlewati.
     await tester.tap(find.widgetWithText(FilledButton, 'Simpan Profil'));
@@ -480,7 +479,7 @@ void main() {
     );
     final tersimpan = await HealthProfile.load();
     expect(tersimpan, isNotNull);
-    expect(tersimpan!.kondisi, ['Bronkitis Kronis', 'Alergi Dingin']);
+    expect(tersimpan!.kondisi, ['Bronkitis Kronis']);
     expect(tersimpan.bmkgKodeWilayah, isNotEmpty);
   });
 
@@ -490,7 +489,7 @@ void main() {
       ProfileScreen(orchestrator: buatOrkestrator(sensor: SensorHampa())),
     );
 
-    for (final kondisi in ['Bronkitis Kronis', 'Anxiety', 'Alergi Dingin']) {
+    for (final kondisi in ['Bronkitis Kronis', 'Alergi Dingin']) {
       await tester.tap(find.text(kondisi));
     }
     await tester.tap(find.text('Simpan Profil'));
