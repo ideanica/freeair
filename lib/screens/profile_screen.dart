@@ -177,7 +177,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           AppLayout.bawahKonten(context),
         ),
         children: [
-          // Top bar gaya Stitch: back pill + judul + simpan.
+          // Top bar: back pill + judul + simpan.
           Row(
             children: [
               if (bisaKembali) ...[
@@ -196,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
-          // Identitas gaya Stitch: avatar + nama + chip kondisi + tombol edit.
+          // Identitas: avatar + nama + chip kondisi + tombol edit.
           Column(
             children: [
               const SizedBox(height: 18),

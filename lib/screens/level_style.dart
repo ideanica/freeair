@@ -5,7 +5,7 @@ import '../models/condition_result.dart';
 
 /// Palet terang dasar — angka aslinya dituliskan satu kali di sini.
 ///
-/// Diambil dari design system Just Breathe (Stitch): biru langit `#1EB6F0`,
+/// Diambil dari design system Just Breathe: biru langit `#1EB6F0`,
 /// navy `#0F2A43`, dan latar es `#F4FAFF`. Warna level memakai nada yang lebih
 /// dalam daripada pastel DESIGN.md supaya teks di atas putih tetap lolos
 /// kontras 4.5:1; pastelnya dipakai sebagai bidang, bukan tinta.

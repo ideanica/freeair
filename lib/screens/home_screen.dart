@@ -2535,7 +2535,7 @@ class _SumberCatatan extends StatelessWidget {
   }
 }
 
-// ───────────────────────────────────────────── Lembar detail gaya Stitch
+// ───────────────────────────────────────────── Lembar detail
 class _LembarDetail extends StatelessWidget {
   const _LembarDetail({
     required this.judul,
