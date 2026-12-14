@@ -273,9 +273,3 @@ flutter test
 ---
 
 ## 📄 License
-
-Personal project. Not for commercial redistribution without permission.
-
----
-
-Built with ❤️ and Flutter · Design follows **Just Breathe** (Google Stitch)
