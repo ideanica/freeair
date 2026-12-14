@@ -1,0 +1,30 @@
+# Normalise line endings in the repository.
+# Files are stored with LF; checkout uses the platform default (core.autocrlf/eol).
+* text=auto
+
+# Shell scripts must keep LF.
+*.sh  text eol=lf
+
+# Windows batch scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets — never normalised.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.zip   binary
+*.jar   binary
+*.apk   binary
+*.aab   binary
+*.pdf   binary
+*.so    binary
+*.dylib binary
+*.dll   binary
