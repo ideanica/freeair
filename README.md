@@ -273,3 +273,5 @@ flutter test
 ---
 
 ## 📄 License
+
+Personal project. Not for commercial redistribution without permission.
