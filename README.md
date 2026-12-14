@@ -1,6 +1,6 @@
 # FreeAir
 
-**FreeAir** — a user-friendly air quality (AQI) and personal health monitoring app, built with **Flutter**. The design follows the **Just Breathe** design system from Google Stitch: soft glassmorphism, sky gradients, pill buttons, and a floating bottom navigation bar with a breath orb at the center.
+**FreeAir** — a user-friendly air quality (AQI) and personal health monitoring app, built with **Flutter**. The design follows the **Just Breathe** design system: soft glassmorphism, sky gradients, pill buttons, and a floating bottom navigation bar with a breath orb at the center.
 
 FreeAir helps you know the air quality around you, get health alerts when pollutants rise, and practice guided breathing exercises for calmness.
 
