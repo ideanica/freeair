@@ -68,7 +68,7 @@ Real captures taken from the running app (web build) at a mobile viewport of
   </tr>
 </table>
 
-> **How these were captured:** the app was built for web (`flutter build web`), served locally, and screenshotted with headless Chrome via Puppeteer at a phone viewport. To refresh them, see [Refreshing the Screenshots](#refreshing-the-screenshots).
+> **How these were captured:** the app was built for web (`flutter build web`), served locally, and screenshotted with headless Chrome via Puppeteer at a phone viewport.
 
 ---
 
@@ -250,45 +250,6 @@ In **Profile → Sensor Permissions**, the app requests permission to read physi
 ### Rule & Threshold Configuration
 
 The file [`assets/rule_config.json`](assets/rule_config.json) stores default rules, per-condition thresholds, and confidence tiers. Threshold calibration is shown on the **Profile** screen with provenance (source of the number and confidence level) so it can be audited.
-
----
-
-## 🖼️ Refreshing the Screenshots
-
-The images in `screenshots/` were captured from the web build and are named:
-
-```
-home.png  breathe.png  stats.png  profile.png  history.png  sources.png  notifications.png
-```
-
-### Option A — From a real device or emulator (recommended for release)
-
-1. Run the app on a phone-sized emulator or physical device.
-2. Open each screen: Home, Breathe, Statistics, Profile, Alerts, Sources & references, Notifications.
-3. Capture the screen and save it as the matching PNG name above (phone portrait, ideally ~`1170 × 2532`).
-4. Overwrite the existing files and commit.
-
-> Sources and Notifications can be opened directly on web with `/#/sources` and `/#/notifications`.
-
-### Option B — Automated capture from the web build
-
-The helper script [`tools/capture_web_screenshots.js`](tools/capture_web_screenshots.js)
-drives headless Chrome through Puppeteer and writes all seven screens:
-
-```bash
-# 1. Build and serve the web app
-flutter build web --release
-(cd build/web && python3 -m http.server 8099 --bind 127.0.0.1) &
-
-# 2. Install the automation helper (once)
-(cd tools && npm init -y && npm install puppeteer-core)
-
-# 3. Capture
-CDP_CHROME=/usr/bin/google-chrome node tools/capture_web_screenshots.js
-```
-
-The script uses a `390 × 844` viewport at `3×` DPR by default; override with
-`VW`, `VH`, `DSF`, `BASE_URL`, or `OUT_DIR` environment variables.
 
 ---
 
